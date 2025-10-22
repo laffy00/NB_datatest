@@ -2,6 +2,8 @@
 
 Streamlit과 OpenWeather API를 사용하여 실시간 날씨 정보를 제공하는 웹 애플리케이션입니다.
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://your-app-url.streamlit.app)
+
 ## ✨ 주요 기능
 
 - 🌡️ **실시간 온도 정보**: 현재 온도 및 체감 온도 표시
@@ -53,27 +55,71 @@ OPENWEATHER_API_KEY = "여기에_새로운_API_키_입력"
 
 ## 💻 실행 방법
 
-### 애플리케이션 실행
+### 로컬 실행
 
 ```powershell
-cd program
-streamlit run weather_app.py
+# 1. 패키지 설치
+pip install -r requirements.txt
+
+# 2. 애플리케이션 실행
+streamlit run app.py
 ```
 
 명령어 실행 후 자동으로 브라우저가 열리며, 일반적으로 `http://localhost:8501`에서 실행됩니다.
+
+### ☁️ Streamlit Cloud 배포
+
+#### 1단계: GitHub 저장소 준비
+
+```powershell
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/your-username/your-repo-name.git
+git push -u origin main
+```
+
+#### 2단계: Streamlit Cloud 배포
+
+1. **Streamlit Cloud 접속**: https://share.streamlit.io/
+2. **GitHub 계정으로 로그인**
+3. **"New app" 클릭**
+4. **저장소 선택**: `your-username/your-repo-name`
+5. **메인 파일 경로**: `app.py`
+6. **Deploy 클릭**
+
+#### 3단계: Secrets 설정 (중요!)
+
+배포 후 API 키를 안전하게 설정:
+
+1. 배포된 앱 페이지에서 **"Settings" → "Secrets"** 클릭
+2. 다음 내용을 입력:
+
+```toml
+OPENWEATHER_API_KEY = "your_api_key_here"
+```
+
+3. **Save** 클릭
+4. 앱이 자동으로 재시작됩니다
 
 ## 📂 프로젝트 구조
 
 ```
 NB_datatest/
+├── app.py                    # 메인 애플리케이션 파일 (배포용)
+├── requirements.txt          # 필요한 패키지 목록
+├── README.md                 # 프로젝트 문서
+├── .gitignore               # Git 제외 파일 목록
+├── .streamlit/
+│   ├── secrets.toml         # API 키 (로컬용, Git에 업로드 안 됨)
+│   └── config.toml          # Streamlit 테마 설정
 ├── program/
-│   ├── weather_app.py    # 메인 애플리케이션 파일
-│   └── config.py         # API 키 및 설정 파일
-├── requirements.txt      # 필요한 패키지 목록
-├── README.md            # 프로젝트 문서
-├── assets/              # 이미지 및 리소스
-├── docs/                # 추가 문서
-└── showcase/            # 스크린샷 및 데모
+│   ├── weather_app.py       # 원본 앱 파일
+│   └── config.py            # 설정 파일
+├── assets/                  # 이미지 및 리소스
+├── docs/                    # 추가 문서
+└── showcase/                # 스크린샷 및 데모
 ```
 
 ## 🎯 사용 방법
